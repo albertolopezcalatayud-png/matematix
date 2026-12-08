@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Matematix · La recta viva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22203A;--muted:#5E5B78;--bg:#F8F5FF;--card:#fff;--line:#E4DFF6;--acc:#5B4BC4;--gold:#FFB547;--mint:#2E8B6F;--peach:#E8795E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;padding:22px 16px 60px}
+main{max-width:1160px;margin:auto}
+h1{font-size:clamp(1.8rem,4.4vw,2.7rem);line-height:1.1;margin:.25em 0}
+h2{font-size:1.35rem;margin:.2em 0}
+.lead{color:var(--muted);max-width:780px}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:.78rem;font-weight:800;background:#EDEAFF;color:#4A3CB0}
+.layout{display:grid;gap:26px;margin-top:20px}
+@media(min-width:960px){.layout{grid-template-columns:380px 1fr;align-items:start}.stick{position:sticky;top:16px}}
+.phone{width:min(100%,370px);height:720px;margin:auto;border-radius:44px;border:11px solid #1C1B2E;overflow:hidden;position:relative;box-shadow:0 18px 40px #22203a2e;
+  background:linear-gradient(180deg,#FFF6EA 0%,#FDE9F0 48%,#ECE8FF 100%)}
+.tabs{position:absolute;left:10px;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#ffffffd9;border-radius:22px;padding:6px;z-index:5;backdrop-filter:blur(8px)}
+.tabs button{border:0;border-radius:16px;padding:9px 4px;font:700 .74rem Lexend,system-ui;background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.screen{position:absolute;inset:0 0 70px;display:none}
+.screen.on{display:block}
+.hdr{position:absolute;top:16px;left:16px;right:16px;display:flex;align-items:center;gap:8px;z-index:3}
+.hdr b{font-weight:900;font-size:1.05rem;flex:1}
+.chip{background:#ffffffcc;border-radius:999px;padding:4px 10px;font-size:.72rem;font-weight:800}
+.ib{border:0;width:40px;height:40px;border-radius:14px;background:#ffffffcc;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;border:0;background:#fff;border-radius:14px;padding:5px 9px;font:700 .7rem Lexend,system-ui;color:var(--ink);box-shadow:0 4px 12px #22203a22;white-space:nowrap}
+.pin.st{background:var(--ink);color:#fff}
+.pin.lock{background:#ffffffaa;color:#8a86a6}
+.pin::after{content:"";position:absolute;left:50%;bottom:-8px;width:2px;height:8px;background:currentColor;opacity:.4}
+.zoomhint{position:absolute;left:16px;right:16px;bottom:16px;text-align:center;font-size:.74rem;color:var(--muted);z-index:2}
+.zbtns{position:absolute;right:14px;top:66px;display:flex;flex-direction:column;gap:8px;z-index:3}
+.sheet{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:24px;padding:14px 16px;box-shadow:0 10px 30px #22203a26;z-index:4;transform:translateY(calc(100% + 140px));visibility:hidden;transition:transform .35s cubic-bezier(.2,.9,.2,1),visibility 0s .35s}
+.sheet.on{transform:none;visibility:visible;transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+.sheet h3{margin:0 0 4px;font-size:1.05rem}
+.sheet p{margin:0 0 8px;font-size:.9rem}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:12px;font:800 .95rem Lexend,system-ui;background:var(--ink);color:#fff;cursor:pointer}
+.btn.ghost{background:#F1EEFB;color:var(--ink)}
+/* lesson */
+.lesson{position:absolute;inset:0;padding:70px 18px 0}
+.q{font-size:2.3rem;font-weight:900;text-align:center;margin:6px 0 0}
+.sub{text-align:center;color:var(--muted);font-size:.9rem;margin:2px 0 0}
+#lCanvas{height:230px;margin-top:18px;border-radius:24px;background:#ffffff8c}
+.count{text-align:center;font-weight:900;font-size:1.3rem;height:34px;margin-top:8px;color:var(--acc)}
+.say{background:#ffffffcc;border-radius:18px;padding:11px 13px;font-size:.92rem;margin-top:6px;min-height:64px}
+.say.ok{background:#E3F6EF}.say.no{background:#FDEDE7}
+/* progress */
+.prog{position:absolute;inset:0;padding:70px 16px 0;overflow:auto}
+.strip{height:54px;border-radius:16px;background:#fff;position:relative;overflow:hidden;margin:8px 0 4px}
+.strip i{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,#FFD27A,#FFB547);box-shadow:0 0 18px #FFB54788 inset}
+.strip span{position:absolute;top:50%;transform:translate(-50%,-50%);font:800 .7rem Lexend,system-ui}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.cardh{background:#fff;border-radius:18px;padding:10px;font-size:.78rem}
+.cardh b{display:block;font-size:1.25rem}
+.cardh.off{opacity:.5;border:2px dashed #d8d2f0;background:transparent}
+/* text side */
+.box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:18px 20px;margin-bottom:14px}
+.idea{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
+.idea .n{width:44px;height:44px;border-radius:14px;background:#EDEAFF;display:grid;place-items:center;font-weight:900;color:#4A3CB0}
+.idea p{margin:.2em 0}
+.ev{font-size:.82rem;color:var(--muted)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.9rem}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:16px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#EDEAFF}
+.try{background:#FFF4CF;border-radius:14px;padding:8px 12px;font-size:.85rem;margin-top:8px}
+@media print{body{background:#fff}}
+</style>
+</head>
+<body>
+<main>
+  <span class="pill">Concepto definitivo propuesto · maqueta que se puede tocar</span>
+  <h1>La recta viva</h1>
+  <p class="lead">Una sola recta para todas las matemáticas y las ciencias: se recorre, se estira, <b>suena</b> y <b>vibra</b>, y además sale de la pantalla para colgarse en la nevera o en la pared del aula. No he visto esta combinación en ninguna app educativa.</p>
+
+  <div class="layout">
+    <div class="stick">
+      <div class="phone" id="phone">
+        <!-- 1. The world -->
+        <section class="screen on" id="sWorld" aria-label="Tu recta">
+          <div class="hdr"><b>Matematix</b><span class="chip" id="wRange">0 – 100</span><button class="ib" id="sound" aria-label="Sonido activado">🔊</button></div>
+          <canvas id="wCanvas" aria-label="Recta numérica: arrastra para moverte, pellizca o usa los botones para acercar y alejar. Toca la recta para medir un número."></canvas>
+          <div class="pins" id="wPins"></div>
+          <div class="zbtns"><button class="ib" id="zin" aria-label="Acercar">＋</button><button class="ib" id="zout" aria-label="Alejar">－</button><button class="ib" id="zhome" aria-label="Volver a mi tramo de la recta">⌂</button></div>
+          <div class="zoomhint">Arrastra · pellizca o usa ＋ － · toca la recta para medir</div>
+          <div class="sheet" id="wSheet" role="dialog" aria-live="polite"></div>
+        </section>
+
+        <!-- 2. Lesson: stretch the thread -->
+        <section class="screen" id="sLesson" aria-label="Lección">
+          <div class="hdr"><b>Pasar por el 10</b><span class="chip">Ahora tú · 3 de 7</span></div>
+          <div class="lesson">
+            <div class="q">7 + 5 = ?</div>
+            <p class="sub">Pon el dedo en el 7 y estira el hilo 5 saltos.</p>
+            <canvas id="lCanvas" aria-label="Recta del 0 al 20. Arrastra desde el 7 hacia la derecha, o usa las flechas del teclado." tabindex="0"></canvas>
+            <div class="count" id="lCount" aria-live="polite"></div>
+            <div class="say" id="lSay">Escucha: cada salto suena un poco más agudo. Al llegar al 10 suena distinto: es una decena.</div>
+            <button class="btn ghost" id="lAgain" style="margin-top:8px">Otra vez</button>
+          </div>
+        </section>
+
+        <!-- 3. What I've lit up -->
+        <section class="screen" id="sProg" aria-label="Lo que he encendido">
+          <div class="hdr"><b>Lo que he encendido</b></div>
+          <div class="prog">
+            <p style="margin:0;font-size:.9rem">Tu recta del 0 al 100. Cada tramo dorado es algo que ya dominas.</p>
+            <div class="strip" id="pStrip"></div>
+            <p class="ev" style="margin:0 0 8px">Solo lo ves tú, en este aparato.</p>
+            <button class="btn" id="pPrint">🖨️ Imprimir mi recta para la nevera</button>
+            <h3 style="margin:16px 0 0;font-size:1rem">Hallazgos</h3>
+            <p class="ev" style="margin:0">Números del mundo real que has encontrado en tu recta.</p>
+            <div class="cards" id="pCards"></div>
+          </div>
+        </section>
+
+        <nav class="tabs" role="tablist">
+          <button role="tab" aria-selected="true" data-s="sWorld">Tu recta</button>
+          <button role="tab" aria-selected="false" data-s="sLesson">Estira el hilo</button>
+          <button role="tab" aria-selected="false" data-s="sProg">Encendido</button>
+        </nav>
+      </div>
+      <p class="ev" style="text-align:center">En el móvil: usa los dedos. En el ordenador: arrastra y usa la rueda del ratón. Activa el sonido.</p>
+    </div>
+
+    <div>
+      <div class="box">
+        <h2>Cinco ideas que nadie junta</h2>
+        <div class="idea"><span class="n">1</span><div><p><b>El mundo es la recta.</b> No hay mapa inventado ni mascota: el alumno viaja por la recta numérica con zoom continuo, de las centésimas al millón y también por debajo del 0. Las estaciones son lugares de la recta. Más adelante, el mismo zoom lleva a los decimales, las fracciones, el tamaño de una célula, los años geológicos y los ejes de las gráficas de ciencias.</p><p class="ev">Por qué: la recta numérica es la recomendación más sólida de la WWC y el hilo de todo el diseño. Un único modelo visual para todo evita cambiar de representación, que es lo que más confunde al alumnado con dificultades.</p><div class="try">Pruébalo: en «Tu recta», aleja hasta el millón, acerca hasta los decimales y muévete a la izquierda del 0.</div></div></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+        <div class="idea"><span class="n">2</span><div><p><b>Se responde con el cuerpo: estirar, no teclear.</b> En vez de escribir 12, el alumno pone el dedo en el 7 y estira un hilo 5 saltos. La suma deja de ser un símbolo y pasa a ser una distancia. Si se para en el 10, la app lo reconoce como la estrategia correcta.</p><p class="ev">Por qué: representar la cantidad como longitud conecta el símbolo con la magnitud, justo lo que falla en la discalculia. El teclado queda para cuando ya hay fluidez.</p><div class="try">Pruébalo: en «Estira el hilo».</div></div></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+        <div class="idea"><span class="n">3</span><div><p><b>La recta suena y vibra.</b> Cada número tiene su nota: cuanto más grande, más aguda, y <b>cada decena es una octava</b>, así que el 10 «suena como el 0, pero más alto». En el móvil, cada salto da un toque de vibración. Contar se oye y se siente, no solo se ve.</p><p class="ev">Por qué: la enseñanza multisensorial es la base de la intervención en dificultades de aprendizaje, y casi ninguna app de mates la usa. Se puede apagar en Ajustes, y respeta «reducir animaciones».</p></div></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+        <div class="idea"><span class="n">4</span><div><p><b>Hallazgos: números de verdad.</b> Por la recta aparecen números del mundo real (los 206 huesos del cuerpo, los 100 °C del agua hirviendo, los −18 °C del congelador, los 8 848 m del Everest). Se coleccionan al entender dónde están, no por velocidad. Son también la puerta a las ciencias.</p><p class="ev">Por qué: la curiosidad sostiene la motivación sin rachas ni puntos, y da sentido a los números grandes y negativos.</p></div></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+        <div class="idea"><span class="n">5</span><div><p><b>La recta sale de la pantalla.</b> El alumno imprime «su recta» para la nevera y colorea a mano cada tramo que enciende. El aula tiene un mural de la recta para la pared. Las fichas usan la misma recta, con su QR.</p><p class="ev">Por qué: el Decreto 96/2026 y la AEP piden que el papel sea lo principal. Aquí el progreso más visible está en casa y en el aula, no en una pantalla.</p></div></div>
+      </div>
+
+      <div class="box">
+        <h2>Alicientes sin enganchar</h2>
+        <div class="tw"><table>
+          <tr><th>Para</th><th>Qué le hace volver</th></tr>
+          <tr><td><b>Alumnado</b></td><td>Su recta se enciende tramo a tramo; viajar más lejos (los decimales, el millón, los negativos); coleccionar hallazgos; sonar su propia «música» de números; terminar siempre con aciertos.</td></tr>
+          <tr><td><b>Familias</b></td><td>La recta de la nevera para colorear; retos de 10 minutos («¿dónde va en la recta el número de vuestro portal?»); juegos de mesa imprimibles; tarjeta semanal de «lo que ya sé», sin notas.</td></tr>
+          <tr><td><b>Profesorado</b></td><td>Mural de la recta para el aula; fichas con solucionario y QR; modo pizarra digital (la recta grande y sonora para toda la clase); certificado de logro imprimible. Le ahorra preparación.</td></tr>
+        </table></div>
+        <p style="margin:12px 0 0"><b>Lo que no habrá:</b> rachas, ligas, clasificaciones, vidas o energía, notificaciones, cronómetros visibles ni compras.</p>
+      </div>
+
+      <div class="box">
+        <h2>Cómo se relaciona con los tres conceptos anteriores</h2>
+        <p style="margin:0">Toma <b>la recta infinita (A)</b> como mundo y la lleva más allá con el hilo, el sonido y los hallazgos. De <b>el taller de papel (B)</b> toma la continuidad con lo impreso: la recta de la nevera y el mural. De <b>el cielo (C)</b> toma la calma: nada parpadea ni compite, y el progreso se ve como luz.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+(() => {
+  // ───────── Sound and touch (can be turned off) ─────────
+  let soundOn = true, ctx = null;
+  const ac = () => (ctx ||= new (window.AudioContext || window.webkitAudioContext)());
+  /** Each number has a note: every ten is one octave higher (0 and 10 sound "the same, higher"). */
+  function tone(v, { dur = 0.16, gain = 0.12, chord = false } = {}) {
+    if (!soundOn) return;
+    try {
+      const a = ac(), t = a.currentTime;
+      const base = 196 * Math.pow(2, Math.max(-2, Math.min(3.2, v / 10)));
+      (chord ? [1, 1.25, 1.5] : [1]).forEach((m) => {
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = 'sine'; o.frequency.value = base * m;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gain / (chord ? 1.6 : 1), t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + (chord ? 0.25 : 0));
+        o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + 0.3);
+      });
+    } catch (e) { /* no audio available */ }
+  }
+  const buzz = (ms = 8) => { if (soundOn && navigator.vibrate) navigator.vibrate(ms); };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('sound').onclick = (e) => { soundOn = !soundOn; e.currentTarget.textContent = soundOn ? '🔊' : '🔈'; e.currentTarget.setAttribute('aria-label', soundOn ? 'Sonido activado' : 'Sonido desactivado'); };
+
+  const fmt = (v, d = 0) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  // ───────── Tabs ─────────
+  document.querySelectorAll('.tabs button').forEach((b) => b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('on', s.id === b.dataset.s));
+    if (b.dataset.s === 'sLesson') lesson.draw();
+    if (b.dataset.s === 'sWorld') world.draw();
+  });
+
+  // ───────── 1. The world: an infinite number line ─────────
+  const FINDS = [
+    { v: -18, t: 'Congelador', u: '°C', f: 'Un congelador está a unos −18 °C: por debajo del 0 también hay números.' },
+    { v: 0.5, t: 'Medio', u: '', f: 'La mitad de 1 está justo en medio del 0 y el 1.' },
+    { v: 7, t: 'Días de la semana', u: '', f: 'Una semana tiene 7 días.' },
+    { v: 12, t: 'Meses', u: '', f: 'Un año tiene 12 meses.' },
+    { v: 24, t: 'Horas del día', u: 'h', f: 'Un día tiene 24 horas.' },
+    { v: 37, t: 'Tu cuerpo', u: '°C', f: 'La temperatura normal del cuerpo es de unos 37 °C.' },
+    { v: 100, t: 'Agua hirviendo', u: '°C', f: 'El agua hierve a 100 °C (al nivel del mar).' },
+    { v: 206, t: 'Huesos', u: '', f: 'El cuerpo de una persona adulta tiene 206 huesos.' },
+    { v: 365, t: 'Días del año', u: '', f: 'Un año tiene 365 días (366 si es bisiesto).' },
+    { v: 1000, t: 'Un kilómetro', u: 'm', f: 'Un kilómetro son 1000 metros.' },
+    { v: 8848, t: 'Everest', u: 'm', f: 'El Everest mide unos 8 848 m de altura.' },
+  ];
+  const STATIONS = [
+    { v: 5, t: 'La recta del 0 al 10' }, { v: 10, t: 'Amigos del 10' }, { v: 15, t: 'La recta del 0 al 20' },
+    { v: 63, t: 'La recta del 0 al 100' }, { v: 500, t: 'Centenas', lock: true }, { v: 0.25, t: 'Decimales', lock: true }, { v: 250000, t: 'Números grandes', lock: true },
+  ];
+  const LIT = [[0, 20], [0, 100]]; // mastered stretches
+  const found = new Set([7, 12, 100]);
+
+  const world = (() => {
+    const cv = document.getElementById('wCanvas'), pins = document.getElementById('wPins'), sheet = document.getElementById('wSheet'), range = document.getElementById('wRange');
+    let c = 50, s = 120, W = 0, H = 0, dpr = 1, probe = null;
+    const MIN = 0.02, MAX = 3e6;
+    const resize = () => { dpr = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; draw(); };
+    const X = (v) => ((v - (c - s / 2)) / s) * W;
+    const V = (x) => c - s / 2 + (x / W) * s;
+    const Y = () => H * 0.56;
+    function stepFor(span) { const raw = span / 7, mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / mag; return (n < 1.5 ? 1 : n < 3.5 ? 2 : n < 7.5 ? 5 : 10) * mag; }
+    function draw() {
+      if (!W) return;
+      const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      const y = Y(), a = c - s / 2, b = c + s / 2;
+      g.font = '800 15px Lexend, system-ui';
+      // the tick spacing grows until the longest label fits comfortably (big numbers never overlap)
+      let step = stepFor(s), dec = 0;
+      for (let k = 0; k < 6; k++) {
+        dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
+        const wMax = Math.max(g.measureText(fmt(a, dec)).width, g.measureText(fmt(b, dec)).width);
+        if ((step / s) * W > wMax + 18) break;
+        const m = step / Math.pow(10, Math.floor(Math.log10(step) + 1e-9));
+        step *= Math.round(m) === 1 ? 2 : Math.round(m) === 2 ? 2.5 : 2;
+      }
+      // lit stretches
+      LIT.forEach(([l, r]) => { const x1 = Math.max(-20, X(l)), x2 = Math.min(W + 20, X(r)); if (x2 > x1) { g.save(); g.shadowColor = '#FFB547'; g.shadowBlur = 22; g.strokeStyle = '#FFC861'; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(x1, y); g.lineTo(x2, y); g.stroke(); g.restore(); } });
+      // axis
+      g.strokeStyle = '#22203A'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(-10, y); g.lineTo(W + 10, y); g.stroke();
+      // negative side tint
+      if (a < 0) { g.fillStyle = '#5B4BC40f'; g.fillRect(0, 0, Math.max(0, X(0)), H); }
+      // minor ticks
+      const minor = step / (String(step / Math.pow(10, Math.floor(Math.log10(step)))).startsWith('2') ? 4 : 5);
+      g.lineWidth = 1.5;
+      for (let v = Math.ceil(a / minor) * minor; v <= b; v += minor) { const x = X(v); g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x, y + 6); g.stroke(); }
+      // major ticks + labels
+      g.font = '800 15px Lexend, system-ui'; g.textAlign = 'center'; g.fillStyle = '#22203A'; g.lineWidth = 3;
+      for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) {
+        let vv = Math.round(v / step) * step; if (Math.abs(vv) < step * 1e-6) vv = 0; const x = X(vv);
+        g.beginPath(); g.moveTo(x, y - 13); g.lineTo(x, y + 13); g.stroke();
+        g.fillText(fmt(vv, dec), x, y + 36);
+      }
+      // the probe: tap to measure (a bar from 0 to the number)
+      if (probe != null) {
+        const x0 = X(0), x1 = X(probe);
+        g.save(); g.strokeStyle = '#E8795E'; g.lineWidth = 8; g.lineCap = 'round'; g.globalAlpha = .85; g.beginPath(); g.moveTo(x0, y + 58); g.lineTo(x1, y + 58); g.stroke(); g.restore();
+        g.fillStyle = '#E8795E'; g.beginPath(); g.arc(x1, y, 9, 0, Math.PI * 2); g.fill();
+        g.font = '900 20px Lexend, system-ui'; g.fillText(fmt(probe, Math.min(2, dec + 0)), x1, y - 26);
+      }
+      // range label
+      const rd = s < 20 ? Math.min(2, dec) : 0;
+      range.textContent = `${fmt(a, rd)} – ${fmt(b, rd)}`;
+      // pins (stations dark, finds white), laid out in rows so they never overlap
+      pins.innerHTML = '';
+      const vis = [...STATIONS.map((p) => ({ ...p, kind: 'st' })), ...FINDS.map((p) => ({ ...p, kind: 'find' }))]
+        .filter((p) => p.v > a && p.v < b && s < Math.max(Math.abs(p.v), 1) * 60 && s > Math.max(Math.abs(p.v), 0.2) * 0.04)
+        .map((p) => ({ ...p, x: X(p.v) })).sort((p, q) => p.x - q.x);
+      const rows = [];
+      vis.forEach((p) => {
+        let r = rows.findIndex((end) => end < p.x - 64); if (r < 0) { r = rows.length; rows.push(0); } if (r > 3) return;
+        rows[r] = p.x + 64;
+        const el = document.createElement('button');
+        el.className = 'pin ' + (p.kind === 'st' ? 'st' : '') + (p.lock ? ' lock' : '');
+        el.style.left = Math.max(46, Math.min(W - 46, p.x)) + 'px'; el.style.top = y - 22 - r * 40 + 'px';
+        el.textContent = (p.lock ? '🔒 ' : p.kind === 'find' ? (found.has(p.v) ? '✦ ' : '? ') : '') + p.t;
+        el.onclick = () => openPin(p);
+        pins.append(el);
+        const half = el.offsetWidth / 2; el.style.left = Math.max(half + 6, Math.min(W - half - 6, p.x)) + 'px';
+      });
+    }
+    function openPin(p) {
+      tone(p.v, { chord: true });
+      if (p.kind === 'st') sheet.innerHTML = p.lock
+        ? `<h3>🔒 ${p.t}</h3><p>Se enciende cuando domines las estaciones de antes. Ya puedes curiosear por aquí.</p><button class="btn ghost" id="shClose">Vale</button>`
+        : `<h3>${p.t}</h3><p>Estación de la Isla de la Recta. Ya la tienes encendida.</p><button class="btn" id="shClose">Repasar (2 min)</button>`;
+      else if (found.has(p.v)) sheet.innerHTML = `<h3>✦ ${fmt(p.v, p.v % 1 ? 1 : 0)} ${p.u} · ${p.t}</h3><p>${p.f}</p><button class="btn ghost" id="shClose">Cerrar</button>`;
+      else sheet.innerHTML = `<h3>¿Un hallazgo?</h3><p>${p.f.replace(/[-−]?\d[\d.,\s]*/, '___ ')}</p><p><b>¿Qué número va aquí?</b> Pista: mira dónde está en la recta.</p><div style="display:flex;gap:6px">${[p.v, Math.round(p.v * 1.5) || 2, Math.round(p.v / 2) || 1].sort(() => .5 - Math.random()).map((o) => `<button class="btn ghost" data-o="${o}">${fmt(o, o % 1 ? 1 : 0)}</button>`).join('')}</div>`;
+      sheet.classList.add('on');
+      sheet.querySelectorAll('[data-o]').forEach((b) => b.onclick = () => {
+        if (+b.dataset.o === p.v) { found.add(p.v); tone(p.v, { chord: true, dur: .3 }); buzz(30); sheet.innerHTML = `<h3>✦ ¡Hallazgo encontrado!</h3><p>${p.f}</p><button class="btn ghost" id="shClose">Guardar en mis hallazgos</button>`; bindClose(); draw(); renderProg(); }
+        else { b.style.background = '#FDEDE7'; tone(+b.dataset.o, { dur: .12 }); }
+      });
+      bindClose();
+    }
+    const bindClose = () => { const x = sheet.querySelector('#shClose'); if (x) x.onclick = () => sheet.classList.remove('on'); };
+    // gestures
+    const ptrs = new Map(); let moved = 0, last = null;
+    const zoomAt = (px, f) => { const v0 = V(px); s = Math.min(MAX, Math.max(MIN, s * f)); c = v0 - (px / W - 0.5) * s; clamp(); draw(); };
+    // a little room left of 0 (negative numbers), never a screen full of empty space
+    const clamp = () => { c = Math.max(s / 2 - Math.max(30, s * 0.15), Math.min(2.2e6, c)); };
+    cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, e.offsetX); moved = 0; last = null; sheet.classList.remove('on'); });
+    cv.addEventListener('pointermove', (e) => {
+      if (!ptrs.has(e.pointerId)) return;
+      const prev = ptrs.get(e.pointerId); ptrs.set(e.pointerId, e.offsetX);
+      if (ptrs.size === 1) { moved += Math.abs(e.offsetX - prev); c -= ((e.offsetX - prev) / W) * s; clamp(); draw(); }
+      else if (ptrs.size === 2) { const xs = [...ptrs.values()], d = Math.abs(xs[0] - xs[1]); if (last) zoomAt((xs[0] + xs[1]) / 2, last / Math.max(10, d)); last = d; moved = 99; }
+    });
+    const up = (e) => {
+      if (ptrs.size === 1 && moved < 6) { // a tap: measure the number here
+        const step = stepFor(s) / 10; probe = Math.round(V(e.offsetX) / step) * step; if (Math.abs(probe) < 1e-9) probe = 0;
+        tone(probe); buzz(); sheet.classList.remove('on'); draw();
+      }
+      ptrs.delete(e.pointerId); if (ptrs.size < 2) last = null;
+    };
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', (e) => ptrs.delete(e.pointerId));
+    cv.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(e.offsetX, Math.exp(e.deltaY * 0.0016)); }, { passive: false });
+    const animZoom = (f) => { if (reduce) return zoomAt(W / 2, f); let k = 0; const id = setInterval(() => { zoomAt(W / 2, Math.pow(f, 1 / 8)); if (++k >= 8) clearInterval(id); }, 16); };
+    document.getElementById('zin').onclick = () => { sheet.classList.remove('on'); animZoom(0.4); };
+    document.getElementById('zout').onclick = () => { sheet.classList.remove('on'); animZoom(2.5); };
+    // back home: glide to the stretch the child is working on (0 to 100)
+    document.getElementById('zhome').onclick = () => {
+      sheet.classList.remove('on');
+      const c0 = c, s0 = s, c1 = 50, s1 = 120, n = reduce ? 1 : 24; let k = 0;
+      const id = setInterval(() => { k++; const t = k / n, e = 1 - Math.pow(1 - t, 3); s = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0)) * e); c = c0 + (c1 - c0) * e; draw(); if (k >= n) clearInterval(id); }, 16);
+    };
+    new ResizeObserver(resize).observe(cv);
+    return { draw: resize };
+  })();
+
+  // ───────── 2. Lesson: stretch the thread from 7 ─────────
+  const lesson = (() => {
+    const cv = document.getElementById('lCanvas'), count = document.getElementById('lCount'), say = document.getElementById('lSay');
+    const START = 7, ADD = 5, MIN = 0, MAX = 20;
+    let end = START, dragging = false, done = false, stoppedAt10 = false, W = 0, H = 0, dpr = 1;
+    const X = (v) => 22 + ((v - MIN) / (MAX - MIN)) * (W - 44);
+    const V = (x) => Math.round(MIN + ((x - 22) / (W - 44)) * (MAX - MIN));
+    function draw() {
+      dpr = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; if (!W) return; cv.width = W * dpr; cv.height = H * dpr;
+      const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      const y = H * 0.66;
+      // the 10 glows: it is the place to stop
+      g.save(); g.fillStyle = '#FFD27A55'; g.beginPath(); g.arc(X(10), y, 26, 0, Math.PI * 2); g.fill(); g.restore();
+      g.strokeStyle = '#22203A'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(X(MIN), y); g.lineTo(X(MAX), y); g.stroke();
+      g.font = '800 14px Lexend, system-ui'; g.textAlign = 'center'; g.fillStyle = '#22203A';
+      for (let v = MIN; v <= MAX; v++) { const big = v % 5 === 0; g.lineWidth = big ? 2.5 : 1.5; g.beginPath(); g.moveTo(X(v), y - (big ? 12 : 7)); g.lineTo(X(v), y + (big ? 12 : 7)); g.stroke(); if (big || v === START) g.fillText(v, X(v), y + 34); }
+      // jumps drawn as arcs, one per unit (the "thread")
+      const dir = end >= START ? 1 : -1;
+      for (let v = START; v !== end; v += dir) {
+        const x1 = X(v), x2 = X(v + dir), h = 26;
+        g.strokeStyle = v + dir <= 10 ? '#5B4BC4' : '#2E8B6F'; g.lineWidth = 3;
+        g.beginPath(); g.moveTo(x1, y - 4); g.quadraticCurveTo((x1 + x2) / 2, y - 4 - h * 1.6, x2, y - 4); g.stroke();
+      }
+      // start and end
+      g.fillStyle = '#22203A'; g.beginPath(); g.arc(X(START), y, 10, 0, Math.PI * 2); g.fill();
+      if (end !== START) { g.fillStyle = done ? (end === START + ADD ? '#2E8B6F' : '#E8795E') : '#5B4BC4'; g.beginPath(); g.arc(X(end), y, 12, 0, Math.PI * 2); g.fill(); g.fillStyle = '#fff'; g.font = '900 12px Lexend'; g.fillText(end, X(end), y + 4); }
+    }
+    function moveTo(v) {
+      v = Math.max(MIN, Math.min(MAX, v)); if (v === end) return;
+      const dir = v > end ? 1 : -1;
+      for (let k = end + dir; ; k += dir) { tone(k, { chord: k % 10 === 0 }); buzz(k % 10 === 0 ? 25 : 8); if (k === v) break; }
+      end = v; const n = end - START;
+      count.textContent = n === 0 ? '' : `${START} ${n > 0 ? '+' : '−'} ${Math.abs(n)}`;
+      if (end === 10) stoppedAt10 = true;
+      draw();
+    }
+    function finish() {
+      if (end === START) return;
+      done = true;
+      if (end === START + ADD) {
+        say.className = 'say ok';
+        say.innerHTML = stoppedAt10 ? '<b>¡Eso es!</b> 7 + 3 = 10, y 2 más: <b>12</b>. Has parado en el 10: ese es el truco.' : '<b>¡Eso es! 12.</b> La próxima vez prueba a parar un momento en el 10.';
+        tone(12, { chord: true, dur: .35 }); buzz(40);
+      } else { say.className = 'say no'; say.innerHTML = `Has llegado al ${end}. Cuenta tus saltos: has dado ${end - START}. Necesitas 5. Llega primero al 10 (3 saltos) y luego 2 más.`; }
+      draw();
+    }
+    cv.addEventListener('pointerdown', (e) => { if (done) return; cv.setPointerCapture(e.pointerId); dragging = true; moveTo(V(e.offsetX) < START ? START : V(e.offsetX)); });
+    cv.addEventListener('pointermove', (e) => { if (dragging) moveTo(V(e.offsetX)); });
+    cv.addEventListener('pointerup', () => { if (dragging) { dragging = false; finish(); } });
+    cv.addEventListener('keydown', (e) => {
+      if (done) return;
+      if (e.key === 'ArrowRight') { moveTo(end + 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { moveTo(end - 1); e.preventDefault(); }
+      if (e.key === 'Enter' || e.key === ' ') { finish(); e.preventDefault(); }
+    });
+    document.getElementById('lAgain').onclick = () => { end = START; done = false; stoppedAt10 = false; count.textContent = ''; say.className = 'say'; say.textContent = 'Pon el dedo en el 7 y estira el hilo. Escucha cómo cambia el sonido en el 10.'; draw(); };
+    new ResizeObserver(draw).observe(cv);
+    return { draw };
+  })();
+
+  // ───────── 3. What I've lit up ─────────
+  function renderProg() {
+    const strip = document.getElementById('pStrip');
+    strip.innerHTML = LIT.map(([l, r]) => `<i style="left:${l}%;width:${r - l}%"></i>`).join('') + [0, 20, 50, 100].map((v) => `<span style="left:${Math.min(95, Math.max(4, v))}%">${v}</span>`).join('');
+    document.getElementById('pCards').innerHTML = FINDS.map((f) => found.has(f.v)
+      ? `<div class="cardh"><b>${fmt(f.v, f.v % 1 ? 1 : 0)}${f.u ? ' ' + f.u : ''}</b>${f.t}</div>`
+      : `<div class="cardh off"><b>?</b>Por descubrir</div>`).join('');
+  }
+  renderProg();
+  document.getElementById('pPrint').onclick = () => {
+    const w = window.open('', '_blank'); if (!w) return;
+    let ticks = ''; for (let v = 0; v <= 100; v++) { const x = 20 + v * 2.6; ticks += `<line x1="${x}" y1="${v % 10 ? 52 : 44}" x2="${x}" y2="${v % 10 ? 68 : 76}" stroke="#222" stroke-width="${v % 10 ? .6 : 1.2}"/>${v % 10 ? '' : `<text x="${x}" y="92" font-size="9" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="700">${v}</text>`}`; }
+    const lit = LIT.map(([l, r]) => `<rect x="${20 + l * 2.6}" y="52" width="${(r - l) * 2.6}" height="16" fill="#FFC861" opacity=".55"/>`).join('');
+    w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Mi recta</title><style>@page{size:A4 landscape;margin:10mm}body{font-family:Lexend,system-ui,sans-serif;color:#22203A}h1{font-size:20pt;margin:0 0 4mm}p{margin:0 0 4mm}</style></head><body>
+      <h1>Mi recta · Matematix</h1><p>Colorea cada tramo cuando lo enciendas en la app. Lo dorado ya lo has conseguido.</p>
+      <svg viewBox="0 0 300 100" width="100%"><line x1="20" y1="60" x2="280" y2="60" stroke="#222" stroke-width="1.6" stroke-linecap="round"/>${lit}${ticks}</svg>
+      <p style="margin-top:6mm">Mis hallazgos: ________________________________________________</p></body></html>`);
+    w.document.close(); setTimeout(() => w.print(), 400);
+  };
+})();
+</script>
+</body>
+</html>

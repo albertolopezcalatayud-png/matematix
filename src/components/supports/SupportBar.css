@@ -1,0 +1,77 @@
+.support-bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-radius: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.support-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4a5568;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.support-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.support-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.support-btn.active {
+  border-color: #7c6fbe;
+  background: #f0edfa;
+  color: #5b4fa0;
+}
+
+.support-btn.used {
+  border-color: #b8e8d0;
+  background: #e3f5ec;
+}
+
+.hint-btn { border-color: #e8d0b8; }
+.hint-btn:hover:not(:disabled) { background: #f5ece3; border-color: #c4956a; }
+
+.example-btn { border-color: #b8d8e8; }
+.example-btn:hover { background: #e3f0f5; border-color: #5a9ab8; }
+
+.operation-btn { border-color: #c5b8e8; }
+.operation-btn:hover { background: #eae3f5; border-color: #8b7abf; }
+
+.vocab-btn { border-color: #c8d8b8; }
+.vocab-btn:hover { background: #ecf0e3; border-color: #7da35e; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #c4956a;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.icon-text {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: serif;
+}

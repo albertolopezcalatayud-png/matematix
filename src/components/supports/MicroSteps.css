@@ -1,0 +1,106 @@
+.micro-steps {
+  background: #eae3f5;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.steps-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.steps-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #5b4fa0;
+}
+
+.steps-progress {
+  font-size: 12px;
+  color: #8b7abf;
+  font-weight: 500;
+}
+
+.steps-track {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 16px;
+  justify-content: center;
+}
+
+.step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.step-dot.completed {
+  background: #5cb88a;
+  color: white;
+}
+
+.step-dot.current {
+  background: #7c6fbe;
+  color: white;
+  transform: scale(1.15);
+  box-shadow: 0 2px 8px rgba(124, 111, 190, 0.3);
+}
+
+.step-dot.pending {
+  background: #d4cce8;
+  color: #8b7abf;
+}
+
+.step-content {
+  background: white;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.step-instruction {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #2d3436;
+  font-weight: 500;
+}
+
+.step-hint {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #806030;
+  background: #f5ece3;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.step-advance-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background: #7c6fbe;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.step-advance-btn:hover {
+  background: #6b5eab;
+}

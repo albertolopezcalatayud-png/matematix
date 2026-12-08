@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matematix · Conceptos de interfaz</title>
+<style>
+:root{--bg:#F7F5FF;--ink:#24263A;--muted:#5F627A;--card:#fff;--line:#E3DFF5;--acc:#5B4BC4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px 16px 60px}
+main{max-width:1180px;margin:auto}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:.2em 0;line-height:1.15}
+h2{font-size:1.5rem;margin:0 0 .3em}
+h3{margin:.2em 0}
+.lead{max-width:860px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
+.grid{display:grid;gap:16px}
+@media(min-width:900px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:.8rem;font-weight:700;background:#EDEAFF;color:#4A3CB0}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.92rem}
+.tw{overflow-x:auto;border-radius:16px;border:1px solid var(--line)}
+th,td{padding:9px 11px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:#EDEAFF}
+.concept{margin-top:34px}
+.phones{display:flex;gap:18px;overflow-x:auto;padding:8px 2px 14px;scroll-snap-type:x mandatory}
+.phones>div{flex:0 0 300px}
+.phone{width:300px;height:600px;border-radius:38px;border:10px solid #1E2033;overflow:hidden;position:relative;scroll-snap-align:start;box-shadow:0 12px 30px #24263a22}
+.cap{font-size:.85rem;color:var(--muted);margin:.4em 0 0;text-align:center}
+.why{margin-top:12px}
+.why li{margin:.25em 0}
+.tag{font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4A3CB0}
+button{font:inherit;cursor:pointer}
+
+/* ───── Concept A: La recta infinita ───── */
+.A{background:linear-gradient(180deg,#FFF7EC 0%,#FDE7F1 55%,#E9E6FF 100%);color:#2B2440;font-family:"Avenir Next",system-ui,sans-serif}
+.A .top{padding:18px 18px 0;display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.A .scale{font-size:.75rem;font-weight:800;background:#ffffffaa;border-radius:999px;padding:4px 10px}
+.A .world{position:absolute;left:0;right:0;top:70px;bottom:120px;overflow:hidden}
+.A .axis{position:absolute;left:-10%;right:-10%;top:52%;height:6px;border-radius:6px;background:#2B2440}
+.A .tick{position:absolute;top:calc(52% - 14px);width:3px;height:34px;background:#2B2440;border-radius:3px;transition:left .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.A .lab{position:absolute;top:calc(52% + 26px);transform:translateX(-50%);white-space:nowrap;font-weight:900;font-size:1.05rem;transition:left .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.A .pin{position:absolute;transform:translate(-50%,-100%);top:calc(52% - 18px);transition:left .6s cubic-bezier(.2,.8,.2,1),opacity .4s;text-align:center}
+.A .pin b{display:block;background:#fff;border-radius:14px;padding:6px 9px;font-size:.72rem;box-shadow:0 4px 12px #2b244022;white-space:nowrap}
+.A .pin i{display:block;width:16px;height:16px;margin:4px 0 0;position:relative;left:calc(var(--ix,50%) - 8px);border-radius:50%;background:var(--c,#5B4BC4);border:3px solid #fff;box-shadow:0 0 0 2px var(--c,#5B4BC4)}
+.A .pin.lock b{opacity:.55}
+.A .zoom{position:absolute;left:14px;right:14px;bottom:18px;background:#ffffffcc;border-radius:22px;padding:10px 12px}
+.A .zoom input{width:100%}
+.A .zoom small{display:flex;justify-content:space-between;font-weight:800;font-size:.68rem}
+.A .glow{position:absolute;top:calc(52% - 60px);width:120px;height:120px;border-radius:50%;background:radial-gradient(#FFD27A88,transparent 70%);transform:translateX(-50%);pointer-events:none;transition:left .6s}
+.A .lesson{padding:18px}
+.A .q{font-size:1.7rem;font-weight:900;margin:24px 0 6px}
+.A .big{position:relative;height:150px;margin-top:20px}
+.A .big .axis{left:6%;right:6%;top:70px}
+.A .big .tick{top:56px}
+.A .big .lab{top:96px}
+.A .drop{position:absolute;top:28px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:#FF8A65;color:#fff;font-weight:900;display:grid;place-items:center;transition:left .5s;box-shadow:0 6px 14px #ff8a6566}
+.A .hintA{background:#ffffffcc;border-radius:16px;padding:10px 12px;font-size:.9rem;margin-top:16px}
+.A .btnA{display:block;width:100%;margin-top:14px;border:0;border-radius:18px;padding:14px;background:#2B2440;color:#fff;font-weight:800}
+.A .unlock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px}
+.A .ring{width:190px;height:190px;border-radius:50%;border:10px solid #fff;display:grid;place-items:center;font-size:3.3rem;background:radial-gradient(#fff 0 40%,#FFE3B8 41% 100%);box-shadow:0 10px 30px #ffb36e55}
+
+/* ───── Concept B: Taller de papel ───── */
+.B{background:#F3EBDD;color:#2E2A24;font-family:"Georgia",serif;
+  background-image:radial-gradient(#00000008 1px,transparent 1px);background-size:6px 6px}
+.B .sheet{position:absolute;inset:16px 14px 16px;background:#FFFDF7;border-radius:6px;box-shadow:0 2px 0 #e0d6c5,0 10px 24px #6b55361f;padding:18px 16px;transform:rotate(-.6deg)}
+.B h4{font-family:system-ui,sans-serif;font-weight:900;font-size:1.25rem;margin:0 0 4px}
+.B .tape{position:absolute;top:-10px;left:42%;width:70px;height:22px;background:#F6D58Bcc;transform:rotate(-4deg)}
+.B .cut{display:inline-grid;place-items:center;min-width:46px;height:46px;padding:0 8px;margin:4px;border-radius:8px;font:900 1.3rem system-ui;color:#2E2A24;box-shadow:2px 3px 0 #00000022;cursor:grab;user-select:none;touch-action:none}
+.B .c1{background:#BFE3D2;transform:rotate(-3deg)}.B .c2{background:#F7C9B6;transform:rotate(2deg)}.B .c3{background:#C9D6F5;transform:rotate(-1deg)}.B .c4{background:#F6E09A;transform:rotate(3deg)}
+.B .slot{display:inline-grid;place-items:center;width:58px;height:54px;border:2.5px dashed #9C8B71;border-radius:10px;margin:6px;font:900 1.3rem system-ui;vertical-align:middle}
+.B .slot.ok{border-style:solid;border-color:#2E8B6F;background:#E3F6EF}
+.B .eq{font:900 1.6rem system-ui;text-align:center;margin:26px 0 10px}
+.B .pencil{font-family:"Bradley Hand","Segoe Print",cursive;color:#5B4BC4;font-size:1.05rem}
+.B .stamp{position:absolute;right:18px;bottom:110px;width:96px;height:96px;border-radius:50%;border:4px double #C0503A;color:#C0503A;display:grid;place-items:center;text-align:center;font:900 .78rem system-ui;transform:rotate(-12deg);opacity:0;transition:opacity .3s,transform .3s}
+.B .stamp.on{opacity:1;transform:rotate(-12deg) scale(1.05)}
+.B .shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.B .shelf div{aspect-ratio:3/4;border-radius:6px;display:grid;place-items:center;font:800 .72rem system-ui;text-align:center;padding:6px;box-shadow:2px 3px 0 #00000018}
+.B .btnB{display:block;width:100%;margin-top:12px;border:2px solid #2E2A24;border-radius:10px;padding:12px;background:#FFFDF7;font:800 1rem system-ui}
+
+/* ───── Concept C: El cielo de lo que sé ───── */
+.C{background:radial-gradient(120% 80% at 50% 0%,#2E2A6B 0%,#17183A 60%,#0F1028 100%);color:#F2EEFF;font-family:system-ui,sans-serif}
+.C .top{padding:18px;display:flex;justify-content:space-between;font-weight:800}
+.C svg{position:absolute;left:0;top:60px;width:100%;height:400px}
+.C .star{cursor:pointer;transition:r .3s}
+.C .info{position:absolute;left:14px;right:14px;bottom:16px;background:#ffffff14;border:1px solid #ffffff26;border-radius:22px;padding:14px;backdrop-filter:blur(6px)}
+.C .info b{color:#FFD27A}
+.C .q{font-size:1.9rem;font-weight:900;text-align:center;margin-top:120px}
+.C .orbs{display:flex;justify-content:center;gap:14px;margin-top:40px}
+.C .orb{width:76px;height:76px;border-radius:50%;border:2px solid #ffffff44;background:#ffffff10;color:#fff;font:900 1.5rem system-ui;display:grid;place-items:center}
+.C .orb:hover{background:#FFD27A33;border-color:#FFD27A}
+.C .soft{position:absolute;left:14px;right:14px;bottom:20px;text-align:center;font-size:.85rem;color:#C9C4F0}
+.C .family{padding:20px}
+.C .famcard{background:#F7F2FF;color:#24263A;border-radius:22px;padding:16px;margin-top:14px}
+.C .famcard h5{margin:0 0 4px;font-size:1.05rem}
+</style>
+</head>
+<body>
+<main>
+  <span class="pill">Propuesta de interfaz · borrador para elegir</span>
+  <h1>Matematix: tres conceptos de interfaz</h1>
+  <p class="lead">Son maquetas navegables: puedes tocar, arrastrar y deslizar. No son el diseño final. Sirven para elegir una dirección (o mezclar dos) antes de rehacer las pantallas. Los tres conceptos cumplen lo que ya decidimos: sin rachas, sin cronómetro, sin rankings, sin datos fuera del aparato y con el papel como compañero.</p>
+
+  <section class="card">
+    <h2>Qué hacen las apps del sector y qué hueco queda</h2>
+    <div class="tw"><table>
+      <tr><th>App</th><th>Lo que hace bien</th><th>Lo que está muy visto o choca con nuestro enfoque</th></tr>
+      <tr><td>DragonBox Numbers</td><td>Los números son objetos que se parten y se juntan (los «Nooms»); juego sin examen</td><td>Personajes de dibujos; suscripción; un modo con cronómetro</td></tr>
+      <tr><td>Duolingo Math</td><td>Dibujos generados por código con miles de variantes; contextos reales (dinero, recetas)</td><td>XP, ligas, energía que se agota, mascota; la misma interfaz que su app de idiomas</td></tr>
+      <tr><td>Mathigon / Polypad</td><td>Manipulativos digitales potentes y limpios</td><td>Pensado para el docente, no para el alumno solo; sin recorrido guiado</td></tr>
+      <tr><td>Funexpected, Khan Kids, Prodigy, Matific</td><td>Mundos de juego muy cuidados</td><td>Mapas de niveles con caminito, mascotas, monedas; Prodigy con compras</td></tr>
+    </table></div>
+    <p><b>El hueco:</b> todas ponen un dibujo encima de las matemáticas (un bosque, un dragón, un búho). Ninguna convierte <b>la propia estructura matemática en el mundo</b>. Esa es la idea que comparten los tres conceptos, cada uno a su manera.</p>
+  </section>
+
+  <!-- Concept A -->
+  <section class="concept">
+    <span class="tag">Concepto A</span>
+    <h2>La recta infinita</h2>
+    <p class="lead">La app <b>es</b> una recta numérica gigante por la que viajas con zoom, como un mapa. Alejas y ves del 0 al 1000; acercas y ves del 0 al 10; más adelante, decimales, la escala de una célula o la del tiempo geológico. Las estaciones son lugares en la recta. Dominar una estación «enciende» su tramo.</p>
+    <div class="phones">
+      <div>
+        <div class="phone A" id="pA1">
+          <div class="top"><span>Matematix</span><span class="scale" id="aScale">0 – 100</span></div>
+          <div class="world" id="aWorld"><div class="axis"></div></div>
+          <div class="zoom"><input type="range" min="0" max="3" step="1" value="1" id="aZoom" aria-label="Zoom de la recta"><small><span>0–10</span><span>0–100</span><span>0–1000</span><span>0–1 000 000</span></small></div>
+        </div>
+        <p class="cap">1 · El mundo: desliza el zoom</p>
+      </div>
+      <div>
+        <div class="phone A">
+          <div class="lesson">
+            <div class="scale" style="display:inline-block">Ahora tú · 3 de 7</div>
+            <div class="q">Pon el 63 en la recta.</div>
+            <div class="big" id="aBig"><div class="axis"></div></div>
+            <div class="hintA" id="aHint">Toca la recta. Pista: el 63 está pasado el 50.</div>
+            <button class="btnA" id="aCheck">Comprobar</button>
+          </div>
+        </div>
+        <p class="cap">2 · Lección: toca la recta</p>
+      </div>
+      <div>
+        <div class="phone A">
+          <div class="unlock">
+            <div class="ring">✨</div>
+            <h3 style="font-size:1.4rem;margin:18px 0 4px">Has encendido el tramo del 0 al 100</h3>
+            <p style="margin:0">Ya puedes viajar más lejos: el siguiente tramo te espera en el 1000.</p>
+            <button class="btnA" style="margin-top:22px">Ver mi recta</button>
+          </div>
+        </div>
+        <p class="cap">3 · Lo que motiva: tu recta crece</p>
+      </div>
+    </div>
+    <ul class="why">
+      <li><b>Por qué es nuevo:</b> no hay mapa inventado; el mapa es la recta. Lo que el niño explora es la propia estructura de los números.</li>
+      <li><b>Por qué encaja con la evidencia:</b> la recta numérica es la recomendación más sólida (WWC) y el hilo de todo el diseño. Llega sin cambiar de metáfora hasta las escalas de ciencias (µm, millones de años, ejes de gráficas).</li>
+      <li><b>Aliciente:</b> ver crecer «tu recta» y viajar más lejos. Es progreso real, no puntos.</li>
+      <li><b>Riesgo:</b> es más abstracto para los más pequeños de 1.º–2.º, que necesitan objetos. Se compensa con fichas y objetos en papel.</li>
+    </ul>
+  </section>
+
+  <!-- Concept B -->
+  <section class="concept">
+    <span class="tag">Concepto B</span>
+    <h2>Taller de papel</h2>
+    <p class="lead">Todo parece hecho a mano: papel recortado, cinta adhesiva, lápiz y sellos. La pantalla se ve <b>igual que la ficha impresa</b>, así que el paso del papel a la app y de la app al papel es natural. Los números son piezas de cartulina que se arrastran.</p>
+    <div class="phones">
+      <div>
+        <div class="phone B">
+          <div class="sheet">
+            <div class="tape"></div>
+            <h4>Amigos del 10</h4>
+            <p class="pencil">Arrastra la pieza que falta.</p>
+            <div class="eq">7 + <span class="slot" id="bSlot">?</span> = 10</div>
+            <div style="text-align:center" id="bPieces">
+              <span class="cut c1" draggable="true" data-v="2">2</span><span class="cut c2" draggable="true" data-v="3">3</span><span class="cut c3" draggable="true" data-v="4">4</span>
+            </div>
+            <p class="pencil" style="margin-top:16px">Pista: en la caja del 10 hay 7 llenos. ¿Cuántos huecos quedan?</p>
+            <div class="stamp" id="bStamp">¡HECHO<br>Y BIEN<br>PENSADO!</div>
+          </div>
+        </div>
+        <p class="cap">1 · Lección: arrastra la pieza (o tócala)</p>
+      </div>
+      <div>
+        <div class="phone B">
+          <div class="sheet">
+            <h4>Mi cuaderno</h4>
+            <p class="pencil">Cada estación dominada es una página nueva de tu cuaderno.</p>
+            <div class="shelf">
+              <div style="background:#BFE3D2">La recta del 0 al 10 ✓</div><div style="background:#F7C9B6">Dobles ✓</div><div style="background:#C9D6F5">Amigos del 10 ✓</div>
+              <div style="background:#F6E09A">Decenas…</div><div style="background:#eee">?</div><div style="background:#eee">?</div>
+            </div>
+            <button class="btnB">Imprimir mi página</button>
+          </div>
+        </div>
+        <p class="cap">2 · Lo que motiva: un cuaderno que se llena</p>
+      </div>
+      <div>
+        <div class="phone B">
+          <div class="sheet">
+            <h4>Para casa</h4>
+            <p class="pencil">Juego de mesa para jugar en familia (10 min)</p>
+            <div style="border:2px solid #2E2A24;border-radius:8px;padding:12px;font-family:system-ui;font-size:.9rem">
+              <b>La carrera del 20</b><br>Recortad las tarjetas, tirad un dado y avanzad por la recta. Quien cae en un número «amigo del 10» del rival, le regala un salto.
+            </div>
+            <button class="btnB">Imprimir el juego</button>
+          </div>
+        </div>
+        <p class="cap">3 · Para las familias</p>
+      </div>
+    </div>
+    <ul class="why">
+      <li><b>Por qué es nuevo:</b> frente al brillo de dibujos animados, una estética artesanal, tranquila y física. Muy poco vista en apps de mates.</li>
+      <li><b>Por qué encaja:</b> el Decreto 96/2026 y la AEP piden el papel primero. Aquí la app parece papel, y lo impreso es igual que lo que se ve en la pantalla.</li>
+      <li><b>Aliciente:</b> el cuaderno que se llena y se puede imprimir; juegos de mesa para la familia.</li>
+      <li><b>Riesgo:</b> en ESO puede parecer infantil si no se cuida la versión para mayores.</li>
+    </ul>
+  </section>
+
+  <!-- Concept C -->
+  <section class="concept">
+    <span class="tag">Concepto C</span>
+    <h2>El cielo de lo que sé</h2>
+    <p class="lead">Cada cosa que el alumno domina enciende una estrella. Los hechos que van juntos forman constelaciones: los dobles, los amigos del 10, las tablas… Una interfaz nocturna, tranquila, que baja el ruido visual y la ansiedad.</p>
+    <div class="phones">
+      <div>
+        <div class="phone C">
+          <div class="top"><span>Mi cielo</span><span style="color:#FFD27A">✦ 14</span></div>
+          <svg viewBox="0 0 300 400" id="cSky" aria-label="Cielo de estrellas"></svg>
+          <div class="info" id="cInfo">Toca una estrella encendida para ver qué sabes. Las apagadas son lo que viene.</div>
+        </div>
+        <p class="cap">1 · El cielo: toca las estrellas</p>
+      </div>
+      <div>
+        <div class="phone C">
+          <div class="top"><span>Constelación de los dobles</span></div>
+          <div class="q">6 + 6 = ?</div>
+          <div class="orbs"><div class="orb">11</div><div class="orb">12</div><div class="orb">13</div></div>
+          <div class="soft">Sin reloj. Si no sale, la estrella espera.</div>
+        </div>
+        <p class="cap">2 · Lección: calma, sin prisa</p>
+      </div>
+      <div>
+        <div class="phone C">
+          <div class="family">
+            <h3>Para mirar en familia</h3>
+            <p style="color:#C9C4F0;margin:4px 0">Esta semana se han encendido 3 estrellas.</p>
+            <div class="famcard"><h5>✦ Los dobles hasta el 10</h5>Pregúntale en la cena: «¿cuánto es 7 y 7?» y que te cuente su truco.</div>
+            <div class="famcard"><h5>✦ Amigos del 10</h5>Con los dedos: tú enseñas 3, ¿cuántos faltan para 10?</div>
+            <div class="famcard"><h5>🖨️ Tarjeta de la semana</h5>Imprime lo que ya sabe hacer. Sin notas ni comparaciones.</div>
+          </div>
+        </div>
+        <p class="cap">3 · Para las familias</p>
+      </div>
+    </div>
+    <ul class="why">
+      <li><b>Por qué es nuevo:</b> el progreso no es un camino de niveles sino un mapa de conocimiento propio que crece. Las relaciones entre hechos se ven (las constelaciones).</li>
+      <li><b>Por qué encaja:</b> estética calmada, pensada para la ansiedad matemática; nada parpadea ni compite.</li>
+      <li><b>Aliciente:</b> completar constelaciones; «ponerle nombre» a su propio cielo.</li>
+      <li><b>Riesgo:</b> el modo oscuro como base cansa a algunos lectores; habría una versión «cielo de día».</li>
+    </ul>
+  </section>
+
+  <section class="card concept">
+    <h2>Mi recomendación</h2>
+    <p><b>A + B: la recta infinita como mundo y el papel como estética.</b> La recta da la idea rompedora y une todo el contenido, de Primaria a las escalas de ciencias. El papel da calidez, continuidad con las fichas y cumple la norma de «papel primero». El cielo (C) puede vivir dentro como la pantalla de «Mi progreso».</p>
+    <h3>Alicientes que propongo (sin enganchar)</h3>
+    <div class="grid g3">
+      <div class="card"><h3>Alumnado</h3><ul><li>Su recta crece y se «enciende»</li><li>Coleccionables por <i>entender</i>: el truco de cada estación</li><li>Retos de curiosidad: «¿cuánto mide una bacteria en tu recta?»</li><li>Descanso amable a los 15 min</li></ul></div>
+      <div class="card"><h3>Familias</h3><ul><li>Juegos de mesa imprimibles de 10 minutos</li><li>Retos de cocina y supermercado</li><li>Tarjeta semanal «lo que ya sé», sin notas</li></ul></div>
+      <div class="card"><h3>Profesorado</h3><ul><li>Fichas listas con solucionario</li><li>QR de la semana (deber voluntario)</li><li>Modo pizarra digital</li><li>Certificado de logro imprimible</li></ul></div>
+    </div>
+    <p style="margin-top:14px"><b>Lo que no habrá:</b> rachas, ligas, clasificaciones, energía que se agota, notificaciones, sonidos de premio por velocidad ni compras. Son justo lo que piden evitar el Comité de expertos (2024), la AEP y las directrices europeas de protección de menores.</p>
+    <p style="font-size:.85rem;color:var(--muted)">Fuentes del análisis: <a href="https://screenwiseapp.com/media/dragonbox-numbers-app">Screenwise sobre DragonBox Numbers</a> · <a href="https://blog.duolingo.com/developing-math">Duolingo, «Developing Math»</a> · <a href="https://www.techradar.com/computing/websites-apps/duolingo-math">TechRadar sobre Duolingo Math</a> · <a href="https://mathigon.org/polypad">Mathigon Polypad</a> · <a href="https://apps.apple.com/us/app/funexpected-maths/id1473965253">Funexpected en App Store</a></p>
+  </section>
+</main>
+
+<script>
+// ── Concept A: zoomable infinite number line
+(() => {
+  const world = document.getElementById('aWorld'), zoom = document.getElementById('aZoom'), scaleLbl = document.getElementById('aScale');
+  const LEVELS = [{ max: 10, step: 1, lab: 5 }, { max: 100, step: 10, lab: 50 }, { max: 1000, step: 100, lab: 500 }, { max: 1000000, step: 100000, lab: 500000 }];
+  const PINS = [
+    { v: 7, t: 'La recta del 0 al 10', c: '#2E8B6F' }, { v: 10, t: 'Amigos del 10', c: '#2E8B6F' },
+    { v: 63, t: 'La recta del 0 al 100', c: '#5B4BC4' }, { v: 500, t: 'Centenas', c: '#C0503A', lock: true },
+    { v: 1000, t: 'Escalas de ciencias', c: '#999', lock: true }, { v: 300000, t: 'Tiempo geológico', c: '#999', lock: true },
+  ];
+  const els = [];
+  const fmt = (n) => (n === 1000000 ? '1 millón' : n.toLocaleString('es-ES'));
+  function draw() {
+    const L = LEVELS[+zoom.value], W = world.clientWidth, x = (v) => 40 + (v / L.max) * (W - 80);
+    els.forEach((e) => e.remove()); els.length = 0;
+    const glow = document.createElement('div'); glow.className = 'glow'; glow.style.left = x(Math.min(63, L.max)) + 'px'; world.append(glow); els.push(glow);
+    for (let v = 0; v <= L.max; v += L.step) {
+      const t = document.createElement('div'); t.className = 'tick'; t.style.left = x(v) + 'px'; world.append(t); els.push(t);
+      if (v % L.lab === 0) { const l = document.createElement('div'); l.className = 'lab'; l.textContent = fmt(v); l.style.left = x(v) + 'px'; world.append(l); els.push(l); }
+    }
+    PINS.filter((p) => p.v <= L.max && p.v >= L.max / 15).forEach((p, i) => {
+      const d = document.createElement('div'); d.className = 'pin' + (p.lock ? ' lock' : ''); d.style.left = x(p.v) + 'px'; d.style.setProperty('--c', p.c);
+      d.style.top = `calc(52% - ${18 + (i % 3) * 52}px)`;
+      const px = x(p.v); d.style.transform = `translate(${px < 90 ? -15 : px > W - 90 ? -85 : -50}%, -100%)`;
+      d.querySelector && null;
+      d.style.setProperty('--ix', px < 90 ? '15%' : px > W - 90 ? '85%' : '50%');
+      d.innerHTML = `<b>${p.lock ? '🔒 ' : ''}${p.t}</b><i></i>`; world.append(d); els.push(d);
+    });
+    scaleLbl.textContent = '0 – ' + fmt(L.max);
+  }
+  zoom.addEventListener('input', draw); new ResizeObserver(draw).observe(world); draw();
+
+  // lesson
+  const big = document.getElementById('aBig'), hint = document.getElementById('aHint');
+  let placed = null; const drop = document.createElement('div'); drop.className = 'drop'; drop.textContent = '?'; drop.style.display = 'none'; big.append(drop);
+  const W2 = () => big.clientWidth, xx = (v) => W2() * 0.06 + (v / 100) * W2() * 0.88;
+  [0, 50, 100].forEach((v) => { const t = document.createElement('div'); t.className = 'tick'; t.style.left = xx(v) + 'px'; big.append(t); const l = document.createElement('div'); l.className = 'lab'; l.textContent = v; l.style.left = xx(v) + 'px'; big.append(l); });
+  big.addEventListener('pointerdown', (e) => { const r = big.getBoundingClientRect(); const v = Math.round(((e.clientX - r.left - W2() * 0.06) / (W2() * 0.88)) * 100); placed = Math.max(0, Math.min(100, v)); drop.style.display = 'grid'; drop.textContent = placed; drop.style.left = xx(placed) + 'px'; drop.style.background = '#FF8A65'; });
+  document.getElementById('aCheck').onclick = () => { if (placed == null) return; const ok = Math.abs(placed - 63) <= 5; drop.style.background = ok ? '#2E8B6F' : '#C0503A'; hint.textContent = ok ? '¡Eso es! El 63 está pasado el 50, un poco después del 60.' : 'Casi. ¿Es mayor o menor que 50? Luego busca su decena.'; };
+})();
+
+// ── Concept B: drag (or tap) the paper piece
+(() => {
+  const slot = document.getElementById('bSlot'), stamp = document.getElementById('bStamp');
+  const put = (v) => { slot.textContent = v; const ok = v === '3'; slot.classList.toggle('ok', ok); stamp.classList.toggle('on', ok); };
+  document.querySelectorAll('#bPieces .cut').forEach((p) => {
+    p.addEventListener('dragstart', (e) => e.dataTransfer.setData('text', p.dataset.v));
+    p.addEventListener('click', () => put(p.dataset.v));
+  });
+  slot.addEventListener('dragover', (e) => e.preventDefault());
+  slot.addEventListener('drop', (e) => { e.preventDefault(); put(e.dataTransfer.getData('text')); });
+})();
+
+// ── Concept C: constellations
+(() => {
+  const svg = document.getElementById('cSky'), info = document.getElementById('cInfo');
+  const C = [
+    { name: 'Los dobles', on: true, pts: [[40, 60, '1+1'], [70, 90, '2+2'], [105, 70, '3+3'], [130, 110, '4+4'], [165, 95, '5+5']] },
+    { name: 'Amigos del 10', on: true, pts: [[200, 170, '1+9'], [235, 150, '3+7'], [260, 190, '5+5'], [225, 220, '6+4']] },
+    { name: 'Tablas del 2', on: false, pts: [[60, 250, '2×3'], [95, 280, '2×6'], [70, 320, '2×8'], [120, 340, '2×9']] },
+    { name: 'La recta del 0 al 100', on: true, pts: [[180, 300, '63'], [210, 330, '27'], [250, 300, '88']] },
+  ];
+  const ns = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i < 70; i++) { const s = document.createElementNS(ns, 'circle'); s.setAttribute('cx', Math.random() * 300); s.setAttribute('cy', Math.random() * 400); s.setAttribute('r', Math.random() * 1.2 + .2); s.setAttribute('fill', '#ffffff66'); svg.append(s); }
+  C.forEach((c) => {
+    const pl = document.createElementNS(ns, 'polyline'); pl.setAttribute('points', c.pts.map((p) => p[0] + ',' + p[1]).join(' '));
+    pl.setAttribute('fill', 'none'); pl.setAttribute('stroke', c.on ? '#FFD27A88' : '#ffffff22'); pl.setAttribute('stroke-width', '1.5'); pl.setAttribute('stroke-dasharray', c.on ? '0' : '4 4'); svg.append(pl);
+    c.pts.forEach((p) => {
+      const s = document.createElementNS(ns, 'circle'); s.setAttribute('cx', p[0]); s.setAttribute('cy', p[1]); s.setAttribute('r', c.on ? 6 : 4);
+      s.setAttribute('fill', c.on ? '#FFD27A' : '#ffffff33'); s.setAttribute('class', 'star');
+      s.addEventListener('click', () => { info.innerHTML = c.on ? `<b>${c.name}</b> · ${p[2]}<br>Ya lo dominas. ¿Lo repasamos un momento?` : `<b>${c.name}</b><br>Todavía apagada. Se encenderá cuando practiques esta estación dos días distintos.`; });
+      svg.append(s);
+    });
+  });
+})();
+</script>
+</body>
+</html>

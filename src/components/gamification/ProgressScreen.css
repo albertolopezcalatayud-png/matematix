@@ -1,0 +1,40 @@
+.progress-screen { max-width: 550px; margin: 0 auto; padding: 16px; }
+.progress-title { font-size: 22px; font-weight: 800; text-align: center; margin: 0 0 16px; }
+
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.stat-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px; background: white; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+.stat-value { font-size: 28px; font-weight: 800; color: #2d3436; }
+.stat-label { font-size: 12px; color: #636e72; }
+.stat-icon { opacity: 0.8; }
+.stat-icon.flame { color: #c4956a; }
+.stat-icon.target { color: #5cb88a; }
+.stat-icon.star { color: #bfb25e; }
+.stat-icon.trophy { color: #7c6fbe; }
+
+.weekly-goal { background: white; border-radius: 16px; padding: 14px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 20px; }
+.weekly-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+.weekly-title { font-weight: 600; font-size: 14px; }
+.weekly-count { font-size: 14px; font-weight: 700; color: #5cb88a; }
+.weekly-bar-track { height: 10px; background: #f0f0f0; border-radius: 5px; overflow: hidden; }
+.weekly-bar-fill { height: 100%; background: linear-gradient(90deg, #5cb88a, #7c6fbe); border-radius: 5px; transition: width 0.5s; }
+.weekly-done { font-size: 13px; color: #5cb88a; display: block; margin-top: 6px; text-align: center; }
+
+.achievements-section h3 { font-size: 16px; margin: 0 0 12px; }
+.category-group { margin-bottom: 16px; }
+.category-header { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #4a5568; }
+.category-count { font-size: 12px; color: #636e72; }
+
+.achievements-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.achievement-card { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; border-radius: 14px; text-align: center; transition: all 0.2s; }
+.achievement-card.unlocked { background: white; border: 2px solid var(--cat-color); }
+.achievement-card.locked { background: #f4f4f4; border: 2px solid #e8e8e8; opacity: 0.6; }
+.achievement-icon { font-size: 24px; }
+.achievement-name { font-size: 11px; font-weight: 700; color: #2d3436; }
+.achievement-desc { font-size: 10px; color: #636e72; line-height: 1.2; }
+.achievement-condition { font-size: 10px; color: #a0a0a0; line-height: 1.2; font-style: italic; }
+.achievement-progress-bar { width: 100%; height: 4px; background: #e8e8e8; border-radius: 2px; margin-top: 4px; }
+.achievement-progress-fill { height: 100%; background: var(--cat-color); border-radius: 2px; }
+
+.autonomy-section { background: #e3f5ec; border-radius: 16px; padding: 14px 16px; margin-top: 16px; }
+.autonomy-section h3 { font-size: 14px; margin: 0 0 4px; color: #2d8659; }
+.autonomy-desc { font-size: 14px; color: #3a6648; margin: 0; line-height: 1.5; }

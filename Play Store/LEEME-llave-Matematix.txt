@@ -1,0 +1,20 @@
+LLAVE DE SUBIDA DE MATEMATIX (Google Play)
+=========================================
+
+Archivo de la llave: matematix.jks
+Alias: matematix
+Contraseña (sirve para el almacén y para la clave): 6_vtUTVqi1gwA1KFfVrvhYRF
+Paquete de la app: com.matematix.app
+
+Para qué sirve: para firmar cada nueva versión de Matematix antes de subirla
+a Google Play. Sin ella no se pueden subir actualizaciones.
+
+Cómo guardarla:
+- Haz una copia en un sitio seguro además de este Mac (un pendrive o tu
+  almacenamiento en la nube personal).
+- No la compartas ni la subas a GitHub ni a ninguna web.
+- Si alguna vez se pierde, Google permite pedir una llave nueva desde
+  Play Console (Integridad de la app > Firma de aplicaciones), pero tarda unos días.
+
+También está aquí matematix-1.0.0-vc1.aab: la versión 1.0.0 (código 1)
+que se ha enviado a la prueba cerrada el 23/11/2026.

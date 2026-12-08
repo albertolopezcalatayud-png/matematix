@@ -1,0 +1,1 @@
+import{m as e}from"./index-CJN0DHdP.js";var t=e();function n({text:e}){return(0,t.jsx)(`ul`,{className:`space-y-1.5 text-base list-none`,children:e.split(`|`).map((e,n)=>(0,t.jsxs)(`li`,{className:`flex gap-2`,children:[(0,t.jsx)(`span`,{"aria-hidden":!0,className:`text-[var(--color-accent)]`,children:`•`}),(0,t.jsx)(`span`,{children:e})]},n))})}export{n as t};
